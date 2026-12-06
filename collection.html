@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection — Mineshield Gacha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="topbar__title-area">
+        <h1 class="topbar__title">Collection</h1>
+      </div>
+
+      <div class="topbar__stats">
+        <div class="badge" id="collected-counter">3 / 8</div>
+        <a class="btn btn--small" href="index.html">← Back</a>
+      </div>
+    </header>
+
+    <main class="main collection">
+
+      <!-- Фільтри за рідкістю (працюватимуть після підключення JS) -->
+      <div class="filters" role="group" aria-label="Фільтр за рідкістю">
+        <button class="btn btn--small filter is-active" type="button" data-filter="all">All</button>
+        <button class="btn btn--small filter" type="button" data-filter="common">Common</button>
+        <button class="btn btn--small filter" type="button" data-filter="rare">Rare</button>
+        <button class="btn btn--small filter" type="button" data-filter="epic">Epic</button>
+        <button class="btn btn--small filter" type="button" data-filter="legendary">Legendary</button>
+      </div>
+
+      <!-- Сітка карток. Відкриті: .card, закриті: .card.card--locked -->
+      <ul class="grid" id="collection-grid">
+
+        <li class="card rarity--common" data-rarity="common">
+          <div class="card__art" aria-hidden="true">🍞</div>
+          <h3 class="card__name">Bread</h3>
+          <span class="tag">Common</span>
+          <span class="card__count">x3</span>
+        </li>
+
+        <li class="card rarity--rare" data-rarity="rare">
+          <div class="card__art" aria-hidden="true">🛡️</div>
+          <h3 class="card__name">Shield</h3>
+          <span class="tag">Rare</span>
+          <span class="card__count">x1</span>
+        </li>
+
+        <li class="card rarity--epic" data-rarity="epic">
+          <div class="card__art" aria-hidden="true">⚔️</div>
+          <h3 class="card__name">Diamond Sword</h3>
+          <span class="tag">Epic</span>
+          <span class="card__count">x1</span>
+        </li>
+
+        <li class="card card--locked rarity--common" data-rarity="common">
+          <div class="card__art" aria-hidden="true">?</div>
+          <h3 class="card__name">???</h3>
+          <span class="tag">Common</span>
+        </li>
+
+        <li class="card card--locked rarity--rare" data-rarity="rare">
+          <div class="card__art" aria-hidden="true">?</div>
+          <h3 class="card__name">???</h3>
+          <span class="tag">Rare</span>
+        </li>
+
+        <li class="card card--locked rarity--epic" data-rarity="epic">
+          <div class="card__art" aria-hidden="true">?</div>
+          <h3 class="card__name">???</h3>
+          <span class="tag">Epic</span>
+        </li>
+
+        <li class="card card--locked rarity--legendary" data-rarity="legendary">
+          <div class="card__art" aria-hidden="true">?</div>
+          <h3 class="card__name">???</h3>
+          <span class="tag">Legendary</span>
+        </li>
+
+        <li class="card card--locked rarity--legendary" data-rarity="legendary">
+          <div class="card__art" aria-hidden="true">?</div>
+          <h3 class="card__name">???</h3>
+          <span class="tag">Legendary</span>
+        </li>
+
+      </ul>
+    </main>
+
+    <footer class="footer"></footer>
+  </div>
+</body>
+</html>

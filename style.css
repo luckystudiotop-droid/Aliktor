@@ -1,1 +1,307 @@
 
+/* ===== Змінні (палітра з макету) ===== */
+:root {
+  --bg-main: #b5243b;
+  --bg-dark: #881b3b;
+  --bg-darker: #741735;
+  --bg-banner: #7a0719;
+  --outline: #4a1648;
+  --yellow: #f5c542;
+  --orange: #ee6a3a;
+
+  --radius: 10px;
+  --border: 3px solid var(--outline);
+}
+
+/* ===== Базові стилі ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #1e1e1e;
+  font-family: "Inter", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ===== Каркас сторінки ===== */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-main);
+}
+
+/* ===== Верхня панель ===== */
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 92px;
+}
+
+.topbar__title-area {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: var(--bg-dark);
+}
+
+.topbar__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  line-height: 1;
+}
+
+.topbar__stats {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 0 56px;
+  background: var(--bg-darker);
+}
+
+/* Плашки з валютою і рівнем */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  line-height: 1.2;
+}
+
+/* ===== Основна частина ===== */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 16px 24px;
+}
+
+/* Банер */
+.banner {
+  width: 100%;
+  max-width: 595px;
+  aspect-ratio: 595 / 245;
+  background: var(--bg-banner);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.banner__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Кнопки ===== */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 4px;
+}
+
+.btn {
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.07);
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Маленькі кнопки: collection / Rates */
+.btn--small {
+  padding: 12px 10px;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+/* Великі кнопки: Single / Ten Gacha */
+.btn--big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 250px;
+  padding: 10px 16px 12px;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.btn__price {
+  display: block;
+}
+
+/* ===== Нижня панель ===== */
+.footer {
+  min-height: 105px;
+  background: var(--bg-dark);
+}
+
+/* ===== Адаптивність ===== */
+@media (max-width: 900px) {
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  /* Великі кнопки зверху, малі під ними */
+  .btn--big {
+    order: 1;
+    min-width: 200px;
+  }
+
+  .btn--small {
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .topbar__title-area {
+    padding: 16px 20px;
+  }
+
+  .topbar__stats {
+    justify-content: center;
+    gap: 24px;
+    padding: 12px 20px;
+  }
+}
+
+/* ===== Кольори рідкостей (використовуються і в collection.css) ===== */
+:root {
+  --common: #c9c9c9;
+  --rare: #4aa3ff;
+  --epic: #b366ff;
+  --legendary: #ffb82e;
+}
+
+/* ===== Сторінка Rates ===== */
+.rates {
+  align-items: stretch;
+  gap: 20px;
+  padding: 24px;
+}
+
+/* Блок-панель */
+.panel {
+  padding: 20px 24px;
+  background: var(--bg-darker);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.panel__title {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+/* ===== Таблиця ===== */
+.table-wrap {
+  overflow-x: auto; /* на вузьких екранах таблиця скролиться всередині */
+}
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--outline);
+}
+
+.rates-table thead th {
+  color: var(--yellow);
+}
+
+.rates-table tbody tr:last-child th,
+.rates-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rates-table td {
+  color: #ffd9a8;
+}
+
+/* Мітка рідкості */
+.tag {
+  display: inline-block;
+  padding: 4px 14px;
+  color: #2a0a1f;
+  background: var(--tag-color, var(--common));
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+.rarity--common    { --tag-color: var(--common); }
+.rarity--rare      { --tag-color: var(--rare); }
+.rarity--epic      { --tag-color: var(--epic); }
+.rarity--legendary { --tag-color: var(--legendary); }
+
+/* ===== Правила ===== */
+.rules {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  color: #ffd9a8;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.rules strong {
+  color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+  .rates {
+    padding: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}

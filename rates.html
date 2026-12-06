@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rates — Mineshield Gacha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="topbar__title-area">
+        <h1 class="topbar__title">Rates</h1>
+      </div>
+
+      <div class="topbar__stats">
+        <div class="badge"><span aria-hidden="true">✧</span> Inf</div>
+        <a class="btn btn--small" href="index.html">← Back</a>
+      </div>
+    </header>
+
+    <main class="main rates">
+
+      <!-- Таблиця шансів -->
+      <section class="panel" aria-labelledby="rates-title">
+        <h2 class="panel__title" id="rates-title">Drop rates</h2>
+
+        <div class="table-wrap">
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th scope="col">Rarity</th>
+                <th scope="col">Chance</th>
+                <th scope="col">Items</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="rarity rarity--common">
+                <th scope="row"><span class="tag">Common</span></th>
+                <td>60%</td>
+                <td>Stick, Cobblestone, Bread</td>
+              </tr>
+              <tr class="rarity rarity--rare">
+                <th scope="row"><span class="tag">Rare</span></th>
+                <td>28%</td>
+                <td>Iron Sword, Bow, Shield</td>
+              </tr>
+              <tr class="rarity rarity--epic">
+                <th scope="row"><span class="tag">Epic</span></th>
+                <td>9%</td>
+                <td>Diamond Sword, Enderman, Elytra</td>
+              </tr>
+              <tr class="rarity rarity--legendary">
+                <th scope="row"><span class="tag">Legendary</span></th>
+                <td>3%</td>
+                <td>Totem of Undying, Netherite Armor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Правила -->
+      <section class="panel" aria-labelledby="rules-title">
+        <h2 class="panel__title" id="rules-title">Rules</h2>
+
+        <ul class="rules">
+          <li><strong>Single Gacha:</strong> 1 прокрутка за ✧ 10.</li>
+          <li><strong>Ten Gacha:</strong> 10 прокруток за ✧ 20, гарантовано хоча б одна Rare або краща.</li>
+          <li><strong>Pity:</strong> Legendary гарантовано не пізніше ніж за 90 прокруток.</li>
+          <li><strong>Дублікати:</strong> повторний предмет збільшує рівень уже наявного.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="footer"></footer>
+  </div>
+</body>
+</html>

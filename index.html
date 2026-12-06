@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mineshiels Gacha</title>
+
+  <!-- Шрифт Inter (жирний курсив, як на макеті) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Верхня панель -->
+    <header class="topbar">
+      <div class="topbar__title-area">
+        <h1 class="topbar__title">Mineshield Gacha</h1>
+      </div>
+
+      <div class="topbar__stats">
+        <div class="badge" id="currency">
+          <span class="badge__icon" aria-hidden="true">✧</span>
+          <span class="badge__value">Inf</span>
+        </div>
+        <div class="badge" id="level">Lv.1</div>
+      </div>
+    </header>
+
+    <!-- Основна частина -->
+    <main class="main">
+
+      <!-- Банер -->
+      <section class="banner" aria-label="Поточний банер">
+        <img class="banner__image" src="img/hero_banner.png" alt="Банер гачі: щит із кріпером">
+      </section>
+
+      <!-- Кнопки керування -->
+      <nav class="controls" aria-label="Керування грою">
+        <button class="btn btn--small" id="collection-btn" type="button">collection</button>
+
+        <button class="btn btn--big" id="single-btn" type="button">
+          <span class="btn__price"><span aria-hidden="true">✧</span> 10</span>
+          <span class="btn__label">Single Gacha</span>
+        </button>
+
+        <button class="btn btn--big" id="ten-btn" type="button">
+          <span class="btn__price"><span aria-hidden="true">✧</span> 20</span>
+          <span class="btn__label">Ten Gacha</span>
+        </button>
+
+        <button class="btn btn--small" id="rates-btn" type="button">Rates</button>
+      </nav>
+    </main>
+
+    <!-- Нижня панель (місце для результатів круток) -->
+    <footer class="footer" id="result-area" aria-live="polite"></footer>
+
+  </div>
+
+  <!-- <script src="script.js"></script> підключимо, коли буде JS -->
+</body>
+</html>

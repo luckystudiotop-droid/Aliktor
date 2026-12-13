@@ -41,25 +41,25 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="rarity rarity--common">
+              <tr class="rarity rarity--common" data-rate="1">
                 <th scope="row"><span class="tag">Common</span></th>
                 <td>60%</td>
-                <td>Stick, Cobblestone, Bread</td>
+                <td class="rates-items"></td>
               </tr>
-              <tr class="rarity rarity--rare">
+              <tr class="rarity rarity--rare" data-rate="2">
                 <th scope="row"><span class="tag">Rare</span></th>
                 <td>28%</td>
-                <td>Iron Sword, Bow, Shield</td>
+                <td class="rates-items"></td>
               </tr>
-              <tr class="rarity rarity--epic">
+              <tr class="rarity rarity--epic" data-rate="3">
                 <th scope="row"><span class="tag">Epic</span></th>
                 <td>9%</td>
-                <td>Diamond Sword, Enderman, Elytra</td>
+                <td class="rates-items"></td>
               </tr>
-              <tr class="rarity rarity--legendary">
+              <tr class="rarity rarity--legendary" data-rate="4">
                 <th scope="row"><span class="tag">Legendary</span></th>
                 <td>3%</td>
-                <td>Totem of Undying, Netherite Armor</td>
+                <td class="rates-items"></td>
               </tr>
             </tbody>
           </table>
@@ -74,6 +74,7 @@
           <li><strong>Single Gacha:</strong> 1 прокрутка за ✧ 10.</li>
           <li><strong>Ten Gacha:</strong> 10 прокруток за ✧ 20, гарантовано хоча б одна Rare або краща.</li>
           <li><strong>Pity:</strong> Legendary гарантовано не пізніше ніж за 90 прокруток.</li>
+          <li><strong>Рівень:</strong> кожна карта дає XP: Common +10, Rare +25, Epic +60, Legendary +150. Скидання колекції скидає і рівень.</li>
           <li><strong>Дублікати:</strong> повторний предмет збільшує рівень уже наявного.</li>
         </ul>
       </section>
@@ -82,5 +83,7 @@
 
     <footer class="footer"></footer>
   </div>
+  <script src="cards.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

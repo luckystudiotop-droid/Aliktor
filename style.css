@@ -1,6 +1,12 @@
+/* ==========================================================
+   MINESHIELD GACHA: СПІЛЬНІ СТИЛІ (дизайн v2)
+   Палітра та ідея ті самі, змінено форму: «блокові» кнопки
+   з об'ємною тінню, рамка банера, візерунок фону.
+   ========================================================== */
 
-/* ===== Змінні (палітра з макету) ===== */
+/* ===== Змінні ===== */
 :root {
+  /* Палітра з макету */
   --bg-main: #b5243b;
   --bg-dark: #881b3b;
   --bg-darker: #741735;
@@ -9,8 +15,20 @@
   --yellow: #f5c542;
   --orange: #ee6a3a;
 
-  --radius: 10px;
+  /* Додаткові відтінки (похідні від палітри) */
+  --yellow-light: #ffd966;
+  --text-soft: #ffd9a8;
+
+  /* Кольори рідкостей */
+  --common: #c9c9c9;
+  --rare: #4aa3ff;
+  --epic: #b366ff;
+  --legendary: #ffb82e;
+
+  --radius: 6px;
   --border: 3px solid var(--outline);
+  /* «блокова» тінь знизу: ефект об'ємної кнопки */
+  --block-shadow: 0 5px 0 var(--outline);
 }
 
 /* ===== Базові стилі ===== */
@@ -23,7 +41,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #1e1e1e;
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.03) 75%) 0 0 / 32px 32px,
+    #1a0b16;
   font-family: "Inter", Arial, sans-serif;
   font-style: italic;
   font-weight: 800;
@@ -43,6 +63,9 @@ button {
   max-width: 1000px;
   margin: 0 auto;
   background: var(--bg-main);
+  border-left: 4px solid var(--outline);
+  border-right: 4px solid var(--outline);
+  box-shadow: 0 0 60px rgba(181, 36, 59, 0.35);
 }
 
 /* ===== Верхня панель ===== */
@@ -50,27 +73,38 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 92px;
+  border-bottom: 5px solid var(--outline);
 }
 
 .topbar__title-area {
   display: flex;
   align-items: center;
   padding: 0 24px;
-  background: var(--bg-dark);
+  background: linear-gradient(180deg, #961f40, var(--bg-dark));
 }
 
 .topbar__title {
   margin: 0;
   font-size: clamp(1.4rem, 4vw, 2.5rem);
   line-height: 1;
+  /* обведення літер у кольорі рамки */
+  text-shadow: 3px 3px 0 var(--outline);
+}
+
+.topbar__title::before {
+  content: "◆ ";
+  color: var(--yellow);
+  font-size: 0.6em;
+  vertical-align: middle;
 }
 
 .topbar__stats {
   display: flex;
   align-items: center;
-  gap: 60px;
-  padding: 0 56px;
-  background: var(--bg-darker);
+  gap: 40px;
+  padding: 0 40px;
+  background: linear-gradient(180deg, #7d1938, var(--bg-darker));
+  border-left: 5px solid var(--outline);
 }
 
 /* Плашки з валютою і рівнем */
@@ -79,11 +113,47 @@ button {
   align-items: center;
   gap: 8px;
   padding: 6px 18px;
-  background: var(--yellow);
+  background: linear-gradient(180deg, var(--yellow-light), var(--yellow));
   border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--block-shadow);
   font-size: clamp(1.1rem, 2.6vw, 1.7rem);
   line-height: 1.2;
+}
+
+/* Рівень з XP-смужкою всередині плашки */
+.badge--level {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+.xp {
+  height: 8px;
+  min-width: 90px;
+  background: var(--outline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.xp__fill {
+  width: 0;
+  height: 100%;
+  background: var(--orange);
+  transition: width 0.4s ease;
+}
+
+/* Підстрибування плашки при підвищенні рівня */
+.badge--level.level-up {
+  animation: level-up 0.7s ease-out;
+}
+
+@keyframes level-up {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.25) rotate(-3deg); filter: brightness(1.3); }
+  100% { transform: scale(1); }
 }
 
 /* ===== Основна частина ===== */
@@ -91,12 +161,18 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: 16px 16px 24px;
+  gap: 40px;
+  padding: 32px 16px 36px;
+  /* м'яке світло за банером + тонкі діагональні смуги */
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(255, 120, 90, 0.28), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0 12px, transparent 12px 24px),
+    var(--bg-main);
 }
 
-/* Банер */
+/* ===== Банер / вікно героя ===== */
 .banner {
+  position: relative;
   width: 100%;
   max-width: 595px;
   aspect-ratio: 595 / 245;
@@ -104,6 +180,11 @@ button {
   border: var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  /* подвійна рамка: жовта + фіолетова */
+  box-shadow:
+    0 0 0 4px var(--yellow),
+    0 0 0 8px var(--outline),
+    0 16px 30px rgba(0, 0, 0, 0.4);
 }
 
 .banner__image {
@@ -113,29 +194,72 @@ button {
   object-fit: cover;
 }
 
+/* Коли у вікні карта, а не банер: рамка кольору рідкості */
+.banner--card {
+  border-color: var(--tag-color);
+  box-shadow:
+    0 0 0 4px var(--tag-color),
+    0 0 0 8px var(--outline),
+    0 0 40px var(--tag-color);
+}
+
+.banner--card .banner__image {
+  object-fit: contain;
+}
+
+.banner__image.pop {
+  animation: pop 0.45s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.banner__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: var(--yellow);
+  text-align: center;
+  font-size: clamp(0.9rem, 2.4vw, 1.3rem);
+}
+
+.banner__caption[hidden] {
+  display: none;
+}
+
 /* ===== Кнопки ===== */
 .controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 0 4px;
+  padding: 0 4px 6px;
 }
 
 .btn {
-  background: var(--yellow);
+  background: linear-gradient(180deg, var(--yellow-light), var(--yellow));
   border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--block-shadow);
   cursor: pointer;
-  transition: transform 0.1s ease, filter 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
 }
 
 .btn:hover {
-  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--outline);
+  filter: brightness(1.05);
 }
 
+/* Натискання: кнопка «вдавлюється» */
 .btn:active {
-  transform: translateY(2px);
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--outline);
 }
 
 .btn:focus-visible {
@@ -143,9 +267,16 @@ button {
   outline-offset: 3px;
 }
 
-/* Маленькі кнопки: collection / Rates */
+/* Кнопки-посилання (<a class="btn">) виглядають як кнопки */
+a.btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Маленькі кнопки: collection / Rates / Back */
 .btn--small {
-  padding: 12px 10px;
+  padding: 12px 14px;
   font-size: clamp(1rem, 2.2vw, 1.5rem);
 }
 
@@ -162,79 +293,101 @@ button {
 
 .btn__price {
   display: block;
+  padding: 0 14px;
+  margin-bottom: 2px;
+  background: var(--outline);
+  color: var(--yellow);
+  border-radius: 4px;
 }
 
-/* ===== Нижня панель ===== */
+/* ===== Нижня панель (результати круток) ===== */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   min-height: 105px;
-  background: var(--bg-dark);
+  padding: 12px;
+  background: linear-gradient(180deg, #6f1535, var(--bg-dark));
+  border-top: 5px solid var(--outline);
 }
 
-/* ===== Адаптивність ===== */
-@media (max-width: 900px) {
-  .controls {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  /* Великі кнопки зверху, малі під ними */
-  .btn--big {
-    order: 1;
-    min-width: 200px;
-  }
-
-  .btn--small {
-    order: 2;
-  }
+.result {
+  position: relative;
+  width: 64px;
+  height: 84px;
+  background: var(--bg-banner);
+  border: 3px solid var(--tag-color, var(--common));
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--outline);
 }
 
-@media (max-width: 600px) {
-  .topbar {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-
-  .topbar__title-area {
-    padding: 16px 20px;
-  }
-
-  .topbar__stats {
-    justify-content: center;
-    gap: 24px;
-    padding: 12px 20px;
-  }
+.result img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* ===== Кольори рідкостей (використовуються і в collection.css) ===== */
-:root {
-  --common: #c9c9c9;
-  --rare: #4aa3ff;
-  --epic: #b366ff;
-  --legendary: #ffb82e;
+.result--new::after {
+  content: "NEW";
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 5px;
+  background: var(--yellow);
+  color: var(--orange);
+  font-size: 0.65rem;
+  border-bottom-right-radius: 6px;
 }
 
-/* ===== Сторінка Rates ===== */
+/* ===== Мітка рідкості ===== */
+.tag {
+  display: inline-block;
+  padding: 4px 14px;
+  color: #2a0a1f;
+  background: var(--tag-color, var(--common));
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.rarity--common    { --tag-color: var(--common); }
+.rarity--rare      { --tag-color: var(--rare); }
+.rarity--epic      { --tag-color: var(--epic); }
+.rarity--legendary { --tag-color: var(--legendary); }
+
+/* ==========================================================
+   СТОРІНКА RATES
+   ========================================================== */
+
 .rates {
   align-items: stretch;
-  gap: 20px;
-  padding: 24px;
+  gap: 28px;
+  padding: 28px 24px;
 }
 
 /* Блок-панель */
 .panel {
-  padding: 20px 24px;
+  padding: 20px 24px 24px;
   background: var(--bg-darker);
   border: var(--border);
   border-radius: var(--radius);
+  box-shadow: 0 6px 0 var(--outline);
 }
 
 .panel__title {
-  margin: 0 0 14px;
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  display: inline-block;
+  margin: -34px 0 16px;
+  padding: 4px 16px;
+  background: linear-gradient(180deg, var(--yellow-light), var(--yellow));
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
 }
 
-/* ===== Таблиця ===== */
 .table-wrap {
   overflow-x: auto; /* на вузьких екранах таблиця скролиться всередині */
 }
@@ -256,38 +409,25 @@ button {
   color: var(--yellow);
 }
 
+.rates-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
 .rates-table tbody tr:last-child th,
 .rates-table tbody tr:last-child td {
   border-bottom: none;
 }
 
 .rates-table td {
-  color: #ffd9a8;
+  color: var(--text-soft);
 }
 
-/* Мітка рідкості */
-.tag {
-  display: inline-block;
-  padding: 4px 14px;
-  color: #2a0a1f;
-  background: var(--tag-color, var(--common));
-  border: 2px solid var(--outline);
-  border-radius: 999px;
-  font-size: 1rem;
-}
-
-.rarity--common    { --tag-color: var(--common); }
-.rarity--rare      { --tag-color: var(--rare); }
-.rarity--epic      { --tag-color: var(--epic); }
-.rarity--legendary { --tag-color: var(--legendary); }
-
-/* ===== Правила ===== */
 .rules {
   margin: 0;
   padding-left: 22px;
   display: grid;
   gap: 10px;
-  color: #ffd9a8;
+  color: var(--text-soft);
   font-size: clamp(1rem, 2.2vw, 1.2rem);
   line-height: 1.4;
 }
@@ -296,12 +436,198 @@ button {
   color: var(--yellow);
 }
 
+/* ==========================================================
+   СТОРІНКА COLLECTION
+   ========================================================== */
+
+.collection {
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px 24px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.filter {
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+}
+
+/* Активний фільтр: темна «вдавлена» кнопка */
+.filter.is-active {
+  background: var(--bg-darker);
+  color: var(--yellow);
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--outline);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Картка */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 16px;
+  background: var(--bg-darker);
+  border: var(--border);
+  /* кольорова смужка зверху показує рідкість */
+  border-top: 8px solid var(--tag-color, var(--common));
+  border-radius: var(--radius);
+  box-shadow: var(--block-shadow);
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.card:not(.card--locked):hover {
+  transform: translateY(-4px);
+}
+
+.card__art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-banner);
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.card__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card__name {
+  margin: 0;
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  color: var(--yellow);
+}
+
+.card .tag {
+  font-size: 0.8rem;
+  padding: 2px 12px;
+}
+
+/* Лічильник дублікатів у куті */
+.card__count {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 2px 8px;
+  background: var(--yellow);
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Закрита картка */
+.card--locked {
+  opacity: 0.6;
+  filter: grayscale(0.7);
+}
+
+.card--locked .card__art {
+  color: var(--outline);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.card--locked .card__name {
+  color: var(--text-soft);
+}
+
+/* ==========================================================
+   АДАПТИВНІСТЬ
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  /* Великі кнопки зверху, малі під ними */
+  .btn--big {
+    order: 1;
+    min-width: 200px;
+  }
+
+  .btn--small {
+    order: 2;
+  }
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
-  .rates {
-    padding: 16px;
+  .topbar {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .topbar__title-area {
+    padding: 16px 20px;
+  }
+
+  .topbar__stats {
+    justify-content: center;
+    gap: 24px;
+    padding: 14px 20px;
+    border-left: none;
+    border-top: 5px solid var(--outline);
+  }
+
+  .main {
+    gap: 32px;
+  }
+
+  .rates,
+  .collection {
+    padding: 24px 16px;
   }
 
   .panel {
     padding: 16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+  }
+}
+
+/* Повага до налаштувань «зменшити анімацію» */
+@media (prefers-reduced-motion: reduce) {
+  .banner__image.pop,
+  .badge--level.level-up {
+    animation: none;
+  }
+
+  .btn,
+  .card {
+    transition: none;
   }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mineshiels Gacha</title>
+  <title>Mineshield Gacha</title>
 
   <!-- Шрифт Inter (жирний курсив, як на макеті) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,10 @@
           <span class="badge__icon" aria-hidden="true">✧</span>
           <span class="badge__value">Inf</span>
         </div>
-        <div class="badge" id="level">Lv.1</div>
+        <div class="badge badge--level" id="level">
+          <span id="level-text">Lv.1</span>
+          <div class="xp" id="xp-bar" title="0 / 100 XP"><div class="xp__fill" id="xp-fill"></div></div>
+        </div>
       </div>
     </header>
 
@@ -35,12 +38,13 @@
 
       <!-- Банер -->
       <section class="banner" aria-label="Поточний банер">
-        <img class="banner__image" src="img/hero_banner.png" alt="Банер гачі: щит із кріпером">
+        <img class="banner__image" src="img/hero_banner.png" alt="Банер гачі">
+        <div class="banner__caption" id="banner-caption" hidden></div>
       </section>
 
       <!-- Кнопки керування -->
       <nav class="controls" aria-label="Керування грою">
-        <button class="btn btn--small" id="collection-btn" type="button">collection</button>
+        <a class="btn btn--small" id="collection-btn" href="collection.html">collection</a>
 
         <button class="btn btn--big" id="single-btn" type="button">
           <span class="btn__price"><span aria-hidden="true">✧</span> 10</span>
@@ -52,7 +56,7 @@
           <span class="btn__label">Ten Gacha</span>
         </button>
 
-        <button class="btn btn--small" id="rates-btn" type="button">Rates</button>
+        <a class="btn btn--small" id="rates-btn" href="rates.html">Rates</a>
       </nav>
     </main>
 
@@ -61,6 +65,7 @@
 
   </div>
 
-  <!-- <script src="script.js"></script> підключимо, коли буде JS -->
+  <script src="cards.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

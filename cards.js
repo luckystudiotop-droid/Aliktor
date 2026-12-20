@@ -28,7 +28,8 @@ const CARDS = [
   { name: 'MartsComm',    rate: 3, img: 'img/cards/MartsComm_card.png' },
   { name: 'Novikoni',     rate: 4, img: 'img/cards/Novikoni_card.jpg' },
   { name: 'Sanhez',       rate: 2, img: 'img/cards/Sanhez-card4.jpg' },
-  { name: 'Gel_mo',       rate: 3, img: 'img/cards/Gel_mo-card4.jpg' }
+  { name: 'Gel_mo',       rate: 3, img: 'img/cards/Gel_mo-card4.jpg' },
+  { name: 'Bez_LS',       rate: 4, img: 'img/cards/Bez_LS_ms3.jpg' }
 ];
 
 // Назви рідкостей (key збігається з CSS-класами .rarity--common тощо)
